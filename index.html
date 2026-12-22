@@ -25,6 +25,12 @@ table{font-size:.85rem!important}
 #popBtns{display:flex;gap:8px;margin-top:14px}
 #popBtns button{margin:0;padding:11px;font-size:15px}
 #popCancel{background:transparent;color:#d8c08a;border:1px solid #4a3f28}
+/* 報班標記 */
+.shiftBtn{width:auto;margin:0;padding:3px 14px;float:right;font-size:11px;letter-spacing:2px;background:transparent;color:#d8c08a;border:1px solid #4a3f28;border-radius:999px;font-weight:400}
+.shiftBtn.marking{background:linear-gradient(100deg,#9a7b3f,#e9d8a6 45%,#c9a45c 70%,#8a6d35);color:#1c1505;font-weight:700}
+.days input.shift{border:2px solid #d4af37;box-shadow:0 0 6px rgba(212,175,55,.45);padding:calc(.4rem - 1px) 0}
+#weeks .days{clear:both}
+#weeks.marking .week:not(.markWeek){opacity:.4}
 </style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="月報表"></head><body><div class="wrap"><h1>月報表</h1><div class="en">MONTHLY REPORT</div><div style="display:flex;gap:6px;margin-bottom:14px;justify-content:center"><button onclick="showTab(0)" style="width:auto;margin:0;padding:5px 16px;padding:6px;font-size:12px;background:transparent;color:#d8c08a;border:1px solid #4a3f28;border-radius:999px">輸入</button><button onclick="showTab(1)" style="width:auto;margin:0;padding:5px 16px;padding:6px;font-size:12px;background:transparent;color:#d8c08a;border:1px solid #4a3f28;border-radius:999px">當月</button><button onclick="showTab(2)" style="width:auto;margin:0;padding:5px 16px;padding:6px;font-size:12px;background:transparent;color:#d8c08a;border:1px solid #4a3f28;border-radius:999px">統計</button></div><div class="row"><div><label>名字</label><input id="nameInput"></div><div><label>月份</label><select id="monthSelect"><option value="1月">2024年1月</option><option value="2月">2024年2月</option><option value="3月">2024年3月</option><option value="4月">2024年4月</option><option value="5月">2024年5月</option><option value="6月">2024年6月</option><option value="7月">2024年7月</option><option value="8月">2024年8月</option><option value="9月">2024年9月</option><option value="10月">2024年10月</option><option value="11月">2024年11月</option><option value="12月">2024年12月</option><option value="1月">2025年1月</option><option value="2月">2025年2月</option><option value="3月">2025年3月</option><option value="4月">2025年4月</option><option value="5月">2025年5月</option><option value="6月">2025年6月</option><option value="7月">2025年7月</option><option value="8月">2025年8月</option><option value="9月">2025年9月</option><option value="10月">2025年10月</option><option value="11月">2025年11月</option><option value="12月">2025年12月</option><option value="1月">2026年1月</option><option value="2月">2026年2月</option><option value="3月">2026年3月</option><option value="4月">2026年4月</option><option value="5月">2026年5月</option><option value="6月">2026年6月</option><option value="7月">2026年7月</option><option value="8月">2026年8月</option><option value="9月">2026年9月</option><option value="10月">2026年10月</option><option value="11月">2026年11月</option><option value="12月">2026年12月</option><option value="1月">2027年1月</option><option value="2月">2027年2月</option><option value="3月">2027年3月</option><option value="4月">2027年4月</option><option value="5月">2027年5月</option><option value="6月">2027年6月</option><option value="7月">2027年7月</option><option value="8月">2027年8月</option><option value="9月">2027年9月</option><option value="10月">2027年10月</option><option value="11月">2027年11月</option><option value="12月">2027年12月</option></select></div></div><div id="weeks"></div><button type="button" onclick="document.querySelectorAll('.days input').forEach(function(i){i.value='';i.classList.remove('on')})" id="clearBtn">清空</button><button id="writeBtn">寫入試算表</button><div id="tabMonth" style="display:none;margin-top:14px"><div id="monthCard" style="text-align:center;color:#8d8674">讀取中…</div></div><div id="tabStats" style="display:none;margin-top:14px;text-align:center;line-height:2.1"><div style="display:flex;gap:6px;justify-content:center"><button onclick="showY(2027)" style="width:auto;margin:0;padding:5px 16px;padding:4px;font-size:11px">2027</button><button onclick="showY(2026)" style="width:auto;margin:0;padding:5px 16px;padding:4px;font-size:11px">2026</button><button onclick="showY(2025)" style="width:auto;margin:0;padding:5px 16px;padding:4px;font-size:11px">2025</button><button onclick="showY(2024)" style="width:auto;margin:0;padding:5px 16px;padding:4px;font-size:11px">2024</button></div><div id="statCard"></div></div><div class="foot">SIN製作</div></div><script>var W=[["11/2-11/8",[null,4,3,3,5,null,null]],["11/9-11/15",[5,7,4,null,null,null,null]],["11/16-11/22",[null,5,4,7,2,null,null]],["11/23-11/29",[5,null,2,null,4,null,null]],["11/30-12/6",[null,null,null,null,null,null,null]]];var h='';W.forEach(function(w){h+='<div class="week"><b>'+w[0]+'</b><div class="days">';['一','二','三','四','五','六','日'].forEach(function(d,i){h+='<div><label><span class="dt"></span><span class="dw">'+d+'</span></label><input></div>'});h+='</div></div>'});document.getElementById('weeks').innerHTML=h;function setDates(){document.querySelectorAll('.week').forEach(function(wk){var t=wk.querySelector('b').textContent;var m=t.match(/(\d+)\/(\d+)/);if(!m)return;var selTxt=document.getElementById("monthSelect").selectedOptions[0].textContent;var yr=parseInt(selTxt);if(parseInt(m[1])==12&&parseInt(document.getElementById("monthSelect").value)==1)yr--;var base=new Date(yr,parseInt(m[1])-1,parseInt(m[2]));wk.querySelectorAll('.dt').forEach(function(el,i){var d=new Date(base);d.setDate(base.getDate()+i);el.textContent=(d.getMonth()+1)+'/'+d.getDate()})})}setDates();document.querySelectorAll('.days input').forEach(function(el){el.onclick=function(){el.classList.toggle('on')}});function showTab(n){document.getElementById("tabMonth").style.display=n==1?"block":"none";document.getElementById("tabStats").style.display=n==2?"block":"none";document.getElementById("weeks").style.display=n==0?"block":"none"}var API="https://script.google.com/macros/s/AKfycbwXPV0WDzPPGi6NkKml-Q5rv1mt5epCKxy-VhiDazlXOfYRSDeNZczdmK2yH6WXrgI/exec";document.querySelectorAll("button").forEach(function(b){if(b.textContent.indexOf("寫入")>-1)b.onclick=function(){var weeks=[];document.querySelectorAll(".week").forEach(function(w){var d=[];w.querySelectorAll("input").forEach(function(i){d.push(i.value)});weeks.push(d)});var nm=document.getElementById("nameInput").value.trim();if(!nm){alert("先填名字");return}fetch(API,{method:"POST",body:JSON.stringify({name:nm,year:parseInt(document.getElementById("monthSelect").selectedOptions[0].textContent),month:document.getElementById("monthSelect").value,labels:Array.from(document.querySelectorAll(".week b")).map(function(b){return b.textContent}),weeks:weeks})}).then(function(){alert("寫入完成")}).catch(function(){alert("寫入失敗，再試一次")})}});
 function curYear(){return parseInt(document.getElementById("monthSelect").selectedOptions[0].textContent)}
 function loadMonth(){var nm=document.getElementById("nameInput").value.trim()||"斑比";var mo=document.getElementById("monthSelect").value;var yr=curYear();var card=document.getElementById("monthCard");card.innerHTML="讀取中…";fetch(API+"?name="+encodeURIComponent(nm)+"&month="+encodeURIComponent(mo)+"&year="+yr).then(function(r){return r.json()}).then(function(d){if(d.error){card.innerHTML=d.error;return}if(d.summary){card.innerHTML='<div style="color:#e9d8a6;letter-spacing:3px;margin-bottom:10px">'+d.name+' · '+yr+'年'+d.month+'</div><div style="color:#e9d8a6">總支數'+d.total+'　金額'+d.actual+'</div>';return}var rate=yr>=2026?1500:1400;var h='<div style="text-align:center;color:#e9d8a6;letter-spacing:3px;margin-bottom:10px">'+d.name+' · '+yr+'年'+d.month+'</div><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:center"><tr style="background:#241d10;color:#e9d8a6"><th style="padding:8px;border:1px solid #3a3122">週次</th><th style="padding:8px;border:1px solid #3a3122">隻數</th><th style="padding:8px;border:1px solid #3a3122">天數</th><th style="padding:8px;border:1px solid #3a3122">金額</th></tr>';d.weeks.forEach(function(w){var dc=w.days.filter(function(x){return Number(x)>0}).length;h+='<tr><td style="padding:8px;border:1px solid #3a3122">'+w.label+'</td><td style="padding:8px;border:1px solid #3a3122">'+(w.sum||0)+'</td><td style="padding:8px;border:1px solid #3a3122">'+dc+'</td><td style="padding:8px;border:1px solid #3a3122">'+((w.sum||0)*rate)+'</td></tr>'});h+='</table><div style="text-align:center;margin-top:10px;color:#e9d8a6">總天數'+d.totalDays+'　總支數'+d.total+'　均支'+Number(d.avg||0).toFixed(2)+'<br>賺'+d.earn+'　清潔'+d.clean+'　實際'+d.actual+'</div>';card.innerHTML=h}).catch(function(){card.innerHTML="讀取失敗，再試一次"})}
@@ -77,6 +83,107 @@ var weeksByMonth={"11月":["11/2-11/8","11/9-11/15","11/16-11/22","11/23-11/29",
  // 名字框：點了跳彈窗
  var nm=document.getElementById('nameInput');
  if(nm){nm.readOnly=true;nm.onclick=function(){openPop(nm,'名字',false)}}
+})();
+</script>
+<script>
+/* 保存輸入頁＋每週報班標記：只存手機，不寫入試算表，總體邏輯不變 */
+(function(){
+ var nameEl=document.getElementById('nameInput');
+ var monthEl=document.getElementById('monthSelect');
+ var weeksEl=document.getElementById('weeks');
+ var dayInputs=Array.from(document.querySelectorAll('.days input'));
+ var curName='',curYM='',markWeek=null;
+ function store(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+ function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
+ function ymNow(){var o=monthEl.selectedOptions[0];return o?o.textContent.trim():''}
+ function keyFor(n,ym){return 'c1_input_v1|'+n+'|'+ym}
+ function collect(){return{values:dayInputs.map(function(i){return i.value}),marks:dayInputs.map(function(i){return i.classList.contains('shift')})}}
+ function hasAny(d){return d.values.some(function(v){return v!==''})||d.marks.some(function(m){return m})}
+ function apply(d){
+   dayInputs.forEach(function(inp,i){
+     inp.value=(d&&d.values&&d.values[i])||'';
+     inp.classList.toggle('on',!!inp.value);
+     inp.classList.toggle('shift',!!(d&&d.marks&&d.marks[i]));
+   });
+ }
+ function saveCurrent(){
+   if(!curYM)return;
+   store(keyFor(curName,curYM),JSON.stringify(collect()));
+   if(curName)store('c1_last_name',curName);
+ }
+ function loadFor(n,ym){
+   var raw=read(keyFor(n,ym)),d=null;
+   if(raw){try{d=JSON.parse(raw)}catch(e){d=null}}
+   apply(d);
+ }
+ function switchTo(n,ym,carryFromBlankName){
+   var oldData=collect(),oldName=curName;
+   if(curYM)saveCurrent();
+   curName=n;curYM=ym;
+   if(carryFromBlankName&&!oldName&&n&&hasAny(oldData)&&!read(keyFor(n,ym))){
+     apply(oldData);saveCurrent();return;
+   }
+   loadFor(n,ym);
+ }
+ /* 每週一顆「報班」按鈕，畫好了按「確認」 */
+ document.querySelectorAll('.week').forEach(function(wk){
+   var btn=document.createElement('button');
+   btn.type='button';btn.className='shiftBtn';btn.textContent='報班';
+   var title=wk.querySelector('b');
+   if(title&&title.nextSibling)wk.insertBefore(btn,title.nextSibling);else wk.insertBefore(btn,wk.firstChild);
+   wk._shiftBtn=btn;
+   btn.onclick=function(){
+     if(markWeek===wk){ /* 確認 */
+       markWeek=null;weeksEl.classList.remove('marking');wk.classList.remove('markWeek');
+       btn.textContent='報班';btn.classList.remove('marking');
+       saveCurrent();
+     }else{
+       if(markWeek){ /* 先確認上一週 */
+         markWeek._shiftBtn.textContent='報班';markWeek._shiftBtn.classList.remove('marking');
+         markWeek.classList.remove('markWeek');saveCurrent();
+       }
+       markWeek=wk;weeksEl.classList.add('marking');wk.classList.add('markWeek');
+       btn.textContent='確認';btn.classList.add('marking');
+     }
+   };
+ });
+ /* 畫格子模式：點格子切換報班，不跳彈窗；其他週先不給點 */
+ dayInputs.forEach(function(el){
+   var orig=el.onclick;
+   el.onclick=function(ev){
+     if(markWeek){
+       if(el.closest('.week')===markWeek)el.classList.toggle('shift');
+       return;
+     }
+     if(orig)orig.call(el,ev);
+   };
+   el.addEventListener('change',function(){saveCurrent()});
+ });
+ /* 一鍵清空：只清輸入頁格子＋報班標記＋手機暫存，試算表不動 */
+ document.getElementById('clearBtn').onclick=function(){
+   if(markWeek){
+     markWeek._shiftBtn.textContent='報班';markWeek._shiftBtn.classList.remove('marking');
+     markWeek.classList.remove('markWeek');markWeek=null;weeksEl.classList.remove('marking');
+   }
+   apply(null);
+   store(keyFor(curName,curYM),null);
+ };
+ /* 換名字／換月份：先存舊的，再讀新的，各人各月分開 */
+ nameEl.addEventListener('change',function(){
+   var n=nameEl.value.trim();
+   if(markWeek){markWeek._shiftBtn.textContent='報班';markWeek._shiftBtn.classList.remove('marking');markWeek.classList.remove('markWeek');markWeek=null;weeksEl.classList.remove('marking')}
+   switchTo(n,curYM,true);
+   if(n)store('c1_last_name',n);
+ });
+ monthEl.addEventListener('change',function(){
+   if(markWeek){markWeek._shiftBtn.textContent='報班';markWeek._shiftBtn.classList.remove('marking');markWeek.classList.remove('markWeek');markWeek=null;weeksEl.classList.remove('marking')}
+   switchTo(curName,ymNow(),false);
+ });
+ /* 開啟：名字帶上次的，月份照舊預設本月，讀回保存的輸入頁 */
+ var lastName=read('c1_last_name');
+ if(lastName&&!nameEl.value.trim())nameEl.value=lastName;
+ curName=nameEl.value.trim();curYM=ymNow();
+ loadFor(curName,curYM);
 })();
 </script>
 </body></html>
