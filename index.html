@@ -51,6 +51,7 @@ table{font-size:.85rem!important}
 <button id="feeEditToggle" type="button" style="width:auto;margin:0;padding:1px 10px;font-size:11px;background:transparent;color:#d8c08a;border:1px solid #4a3f28;border-radius:999px">修改</button>
 </div>
 </div>
+<div id="reportYears" style="display:flex;gap:6px;margin-bottom:6px;justify-content:center"></div>
 <div style="display:flex;gap:6px;margin-bottom:8px;justify-content:center">
 <button id="btnMonth" type="button" style="width:auto;margin:0;padding:3px 14px;font-size:12px">當月</button>
 <button id="btnYear" type="button" style="width:auto;margin:0;padding:3px 14px;font-size:12px;background:transparent;color:#d8c08a;border:1px solid #4a3f28">整年度</button>
@@ -252,6 +253,7 @@ function renderList(){
  });
 }
 var reportMode='month';
+var reportYear=new Date().getFullYear();
 function render(){
  if(!D.length){document.getElementById('reportCard').innerHTML='<div style="text-align:center;color:#8d8674;padding:18px 0">讀取中…</div>';return}
  var fB=null,fM=null;fees.forEach(function(f){if(f.slot===0)fB=f;if(f.slot===1)fM=f});
@@ -311,12 +313,13 @@ document.getElementById('feeEditToggle').onclick=function(){
  renderList();
 };
 function syncReport(){
- fetch(API,{method:'POST',body:JSON.stringify({action:'syncReport',year:new Date().getFullYear(),fees:fees})})
+ fetch(API,{method:'POST',body:JSON.stringify({action:'syncReport',year:reportYear,fees:fees})})
  .then(function(r){return r.json()})
  .then(function(d){if(d&&d.blocks){D=d.blocks;render()}else{document.getElementById('reportCard').innerHTML='<div style="text-align:center;color:#8d8674;padding:18px 0">讀取失敗，再試一次</div>'}})
  .catch(function(){document.getElementById('reportCard').innerHTML='<div style="text-align:center;color:#8d8674;padding:18px 0">讀取失敗，再試一次</div>'});
 }
 window.__syncReport=syncReport;
+(function(){var cy=new Date().getFullYear();var box=document.getElementById('reportYears');for(var y=cy;y>=2026;y--){(function(yy){var b=document.createElement('button');b.type='button';b.textContent=yy;b.style.cssText='width:auto;margin:0;padding:3px 14px;font-size:12px';function paint(){var on=reportYear===yy;b.style.background=on?'':'transparent';b.style.color=on?'':'#d8c08a';b.style.border=on?'':'1px solid #4a3f28'}b.onclick=function(){reportYear=yy;Array.prototype.forEach.call(box.children,function(c){c.style.background='transparent';c.style.color='#d8c08a';c.style.border='1px solid #4a3f28'});paint();D=[];render();syncReport()};paint();box.appendChild(b)})(y)}})();
 renderList();render();
 })();
 </script>
