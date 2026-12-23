@@ -272,7 +272,7 @@ function render(){
  function row(label,arr,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><td class="name">'+esc(label)+'</td>'+cells(arr)+'</tr>'}
  function blockHtml(cur){
   var m=cur.m;
-  var h='<table class="report-table" style="margin-bottom:12px"><tr><th class="name">'+m[0]+'</th>'+m[1].map(function(d){return '<th>'+d+'</th>'}).join('')+'<th>合計</th></tr>';
+  var h='<table class="report-table" style="margin-bottom:12px;width:100%;table-layout:fixed"><tr><th class="name">'+m[0]+'</th>'+m[1].map(function(d){return '<th style="font-size:11px;line-height:1.35;padding:6px 1px;white-space:normal;word-break:break-all">'+String(d).replace('-','<br>-')+'</th>'}).join('')+'<th>合計</th></tr>';
   if(reportMode==='year'||!fB||fB.active!==false)h+=row(nameB,m[2].slice(0,5).concat([num(m[2][5])]),'');
   if(reportMode==='year'||!fM||fM.active!==false)h+=row(nameM,m[3].slice(0,5).concat([num(m[3][5])]),'');
   h+='<tr class="rblank"><td></td><td colspan="6"></td></tr>';
